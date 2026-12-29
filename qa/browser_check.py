@@ -608,7 +608,8 @@ def run(browser_name: str, headless: bool = True) -> dict:
         # ---------- C. 视觉与布局 ----------
         set_hour(page, 16)
         page.locator('g.district[data-district="chaoqiao"]').click()
-        page.wait_for_timeout(250)
+        # 等 0.4 s 的颜色/斜纹过渡结束再取样，避免 C1/C5 记录到中间色值。
+        page.wait_for_timeout(650)
         visual = page.evaluate(
             """() => {
                 const fills = ['chaoqiao','banshan','changdi'].map(id =>
