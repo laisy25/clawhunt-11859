@@ -1,0 +1,32 @@
+{
+  "name": "paper-and-tide",
+  "note": "参考配色，不是硬性皮肤。三档状态必须同时有文字/斜纹等非颜色线索；正文对比度至少 4.5:1。",
+  "page": "#f2ede1",
+  "card": "#fbf8f0",
+  "ink": "#17313a",
+  "inkSoft": "#41545a",
+  "line": "#d8cfb8",
+  "panel": "#142e36",
+  "panelCard": "#1c3b44",
+  "panelBorder": "#2c4a52",
+  "panelText": "#f3ecdc",
+  "panelMuted": "#a9bfc0",
+  "accentGold": "#e7b567",
+  "accentCoral": "#e79780",
+  "sea": ["#c8e0e3", "#a9ccd3"],
+  "land": "#e7dfcb",
+  "stateFill": {
+    "safe": "#c9d9c2",
+    "watch": "#f2cf8c",
+    "flooded": "#e79780"
+  },
+  "stateText": {
+    "safe": "#315b4f",
+    "watch": "#5e4309",
+    "flooded": "#6a1c12"
+  },
+  "routeBase": "#6b5b45",
+  "routeActive": "#b23c2e",
+  "shelter": "#d9a648",
+  "hatch": "#7a2418"
+}

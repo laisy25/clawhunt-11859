@@ -1,0 +1,38 @@
+{
+  "what": "将 tide-forecast.csv 的 00:00 潮位由 0.90 改为 1.70，重建 data.js 后在浏览器核对",
+  "expected": {
+    "flooded": 2,
+    "watch": 0,
+    "atRiskPopulation": 7300,
+    "activeRoutes": 2,
+    "openShelters": 1,
+    "openShelterIds": [
+      "S1"
+    ],
+    "openCapacity": 8000,
+    "remainingCapacity": 700
+  },
+  "observed": {
+    "hour": "00:00",
+    "water": "1.70",
+    "flooded": "2",
+    "watch": "警戒 0 个",
+    "pop": "7,300",
+    "shelters": "1",
+    "capacity": "容量 8,000",
+    "remaining": "700",
+    "routes": "启用路线 2 条",
+    "activeRoutes": 2,
+    "openShelters": 1,
+    "openIds": [
+      "S1"
+    ],
+    "floodedIds": [
+      "chaoqiao",
+      "yancang"
+    ]
+  },
+  "pass": true,
+  "source_hardcoded_hits": [],
+  "note": "在临时副本中操作，不改动交付文件；source_hardcoded_hits 为空表示 app.js/model.js/index.html 未写死这些汇总数。"
+}

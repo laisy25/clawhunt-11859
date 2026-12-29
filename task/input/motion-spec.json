@@ -1,0 +1,33 @@
+{
+  "playback": {
+    "msPerHour": 900,
+    "initialHour": 0,
+    "autoplayOnLoad": false,
+    "stopAtLastHour": true,
+    "restartFromZeroOnReplay": true,
+    "pauseOnManualChange": true
+  },
+  "transitions": {
+    "districtFillMs": 400,
+    "routeStyleMs": 300,
+    "shelterFillMs": 300
+  },
+  "ambient": {
+    "seaSwaySeconds": [15, 19, 23],
+    "routeDashFlowSeconds": 1.1
+  },
+  "reducedMotion": {
+    "disableAmbientAnimation": true,
+    "disableTransitions": true,
+    "autoplayOnLoad": false,
+    "manualControlsStayUsable": true,
+    "userInitiatedPlaybackMayRemain": true
+  },
+  "export": {
+    "static": true,
+    "fileNamePattern": "yuan-bay-tide-{HH}h.svg",
+    "includeCaption": true,
+    "includeSelection": false
+  },
+  "note": "这些是参考值。实现可以用等价的节奏/时长，但需保持初始不自动播放、不逐小时打断读屏、减少动态时停止装饰动画。"
+}

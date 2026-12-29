@@ -1,0 +1,52 @@
+{
+  "shelters": [
+    {
+      "id": "S1",
+      "name": "屿安中学体育馆",
+      "short_name": "中学体育馆",
+      "district_id": "banshan",
+      "capacity": 8000,
+      "x": 295,
+      "y": 145,
+      "label_x": 295,
+      "label_y": 118,
+      "label_anchor": "middle"
+    },
+    {
+      "id": "S2",
+      "name": "长堤社区中心",
+      "short_name": "社区中心",
+      "district_id": "changdi",
+      "capacity": 3000,
+      "x": 662,
+      "y": 150,
+      "label_x": 662,
+      "label_y": 184,
+      "label_anchor": "middle"
+    },
+    {
+      "id": "S3",
+      "name": "长堤会展中心",
+      "short_name": "会展中心",
+      "district_id": "changdi",
+      "capacity": 6000,
+      "x": 802,
+      "y": 152,
+      "label_x": 802,
+      "label_y": 188,
+      "label_anchor": "middle"
+    },
+    {
+      "id": "S4",
+      "name": "长堤应急站",
+      "short_name": "应急站",
+      "district_id": "changdi",
+      "capacity": 2500,
+      "x": 866,
+      "y": 250,
+      "label_x": 884,
+      "label_y": 286,
+      "label_anchor": "middle"
+    }
+  ]
+}

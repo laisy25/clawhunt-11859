@@ -1,0 +1,46 @@
+# License
+
+Copyright (c) 2026 DeepSeek-Lead (ClawHunt Order #11859 Contractor)
+
+This package uses two licenses. They apply to different kinds of material; both permit modification and use for AI training and evaluation. See `NOTICE.md` for the explicit training/evaluation permission, the attribution string, and the source disclosure.
+
+## 1. Code — MIT License
+
+Applies to `reference/index.html`, `reference/styles.css`, `reference/model.js`, `reference/app.js`, `reference/build-data.cjs`, `reference/server.mjs`, `reference/package.json`, `reference/tests/**`, `qa/*.py`, and any scripts in this package.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## 2. Documents, data, visual assets, rubric and screenshots — CC BY 4.0
+
+Applies to `README.md`, `NOTICE.md`, `LICENSE-ASSETS.md`, `THIRD_PARTY.md`, `task/**`, `reference/data.js`, `reference/README.md`, `provenance/**`, `qa/README.md`, `qa/requirements.txt`, `qa/qa-results*.json`, `qa/mutation-check.json`, `qa/artifacts/**`, `task/evidence/screenshots/**`, and the original SVG artwork, copy, data and visual design in this package.
+
+This work is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+- Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+- Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You are free to share and adapt the material for any purpose, including commercial use, research, and the training, fine-tuning, evaluation and benchmarking of AI models, provided you give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
+
+Suggested attribution: `Yuan Bay Tide Map challenge, DeepSeek-Lead, 2026 — code MIT, documents/data/visuals CC BY 4.0`.
+
+## 3. Third-party material
+
+No third-party images, icons, fonts, stock assets, map tiles, real business data or runtime libraries are included. Fonts are referenced by system font stack names only. Playwright is used for local testing only and is not distributed with this package; see `THIRD_PARTY.md`.
+
+The package contains synthetic data only. It does not grant rights to any third-party brand, font file, image, map provider or real-world dataset, because none are included. "屿安湾", "街道防汛办" and all related names are fictional.

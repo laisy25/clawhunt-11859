@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "task_id": "yuan-bay-tide-map",
+    "title": "屿安湾 · 潮汐风险图",
+    "place": "屿安湾",
+    "synthetic": true,
+    "advisory_margin_m": 0.3,
+    "population_total": 18800,
+    "rules": {
+      "flooded": "water_level_m >= elevation_m",
+      "watch": "water_level_m < elevation_m and (elevation_m - water_level_m) < advisory_margin_m",
+      "safe": "otherwise",
+      "precision": "compare at 0.01 m (centimetre) precision"
+    },
+    "note": "屿安湾为虚构地点。潮位、标高、人口、避难点与路线均为本项目原创合成的演示数据，不代表真实预警，也不对应任何真实地点、机构或个人。"
+  },
+  "viewBox": [0, 0, 1000, 640],
+  "districts": [
+    {
+      "id": "banshan",
+      "name": "半山巷",
+      "elevation_m": 3.4,
+      "population": 2200,
+      "shelter_id": "S1",
+      "path": "M 130 140 C 180 115 220 105 240 100 L 300 92 L 330 180 L 350 270 L 250 275 L 160 250 C 140 255 110 265 92 270 C 95 230 105 180 130 140 Z",
+      "label": { "x": 208, "y": 205 },
+      "hint": "坡地社区，避难点集中；3.4 m 标高，在本预报中只会进入警戒。"
+    },
+    {
+      "id": "chaoqiao",
+      "name": "潮桥里",
+      "elevation_m": 1.2,
+      "population": 3100,
+      "shelter_id": "S1",
+      "path": "M 92 270 C 110 265 140 255 160 250 L 250 275 L 350 270 L 355 335 L 355 405 L 260 405 L 180 390 C 150 395 125 402 105 410 C 95 385 90 330 92 270 Z",
+      "label": { "x": 222, "y": 340 },
+      "hint": "临湾低洼老街，1.2 m 标高，是最早受淹的片区。"
+    },
+    {
+      "id": "yancang",
+      "name": "盐仓湾",
+      "elevation_m": 1.6,
+      "population": 4200,
+      "shelter_id": "S1",
+      "path": "M 105 410 C 125 402 150 395 180 390 L 260 405 L 355 405 L 345 420 L 320 480 L 300 515 C 270 512 240 510 220 505 C 190 498 160 485 140 470 C 125 455 112 432 105 410 Z",
+      "label": { "x": 225, "y": 458 },
+      "hint": "旧仓与住宅混杂，1.6 m 标高，涨潮后段长时间受淹。"
+    },
+    {
+      "id": "dengta",
+      "name": "灯塔坡",
+      "elevation_m": 2.6,
+      "population": 1800,
+      "shelter_id": "S3",
+      "path": "M 300 92 L 350 80 L 450 82 L 540 60 L 600 62 L 615 130 L 620 220 L 615 310 L 614 330 L 540 340 L 450 320 L 355 335 L 350 270 L 330 180 Z",
+      "label": { "x": 482, "y": 212 },
+      "hint": "坡脚居民区，2.6 m 标高，峰值前后受淹。"
+    },
+    {
+      "id": "yushi",
+      "name": "渔市街",
+      "elevation_m": 2.0,
+      "population": 2600,
+      "shelter_id": "S2",
+      "path": "M 355 335 L 450 320 L 540 340 L 614 330 L 600 400 L 590 480 L 580 500 L 560 500 L 470 498 L 400 522 L 310 515 L 300 515 L 320 480 L 345 420 L 355 405 Z",
+      "label": { "x": 462, "y": 418 },
+      "hint": "码头市集，2.0 m 标高，潮位过 2 m 即需撤离。"
+    },
+    {
+      "id": "changdi",
+      "name": "长堤新区",
+      "elevation_m": 3.8,
+      "population": 3500,
+      "shelter_id": "S3",
+      "path": "M 600 62 L 640 58 L 740 82 L 810 120 C 850 135 890 165 910 215 C 918 240 920 265 920 285 L 820 290 L 720 300 L 615 310 L 620 220 L 615 130 Z",
+      "label": { "x": 742, "y": 108 },
+      "hint": "新建高台片区，3.8 m 标高，本预报内保持安全，承接三处避难点。"
+    },
+    {
+      "id": "jiaoshi",
+      "name": "礁石岬",
+      "elevation_m": 2.9,
+      "population": 1400,
+      "shelter_id": "S4",
+      "path": "M 614 330 L 600 400 L 590 480 L 580 500 C 600 504 620 508 640 505 C 680 512 700 518 720 518 C 750 512 775 508 800 495 C 825 482 848 465 870 440 C 890 415 900 400 905 390 C 915 370 920 345 920 320 L 920 285 L 820 290 L 720 300 L 615 310 Z",
+      "label": { "x": 745, "y": 405 },
+      "hint": "向海岬角，2.9 m 标高，仅在峰值附近受淹。"
+    }
+  ]
+}

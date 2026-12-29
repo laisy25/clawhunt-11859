@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>屿安湾 · 潮汐风险图</title>
+  <meta name="description" content="屿安湾 24 小时风暴潮预报、片区风险与撤离路线的离线交互地图（合成示例数据）。">
+  <style id="map-style">
+    /* 地图内部的静态样式。导出 SVG 时整段被复制进导出文件，因此这里不放动画。 */
+    #map-svg { background: #b9d6da; }
+    #map-svg .map-land { fill: #e7dfcb; }
+    #map-svg .contour { fill: none; stroke: #c4b690; stroke-width: 1.3; stroke-linecap: round; opacity: 0.8; }
+    #map-svg .district { cursor: pointer; outline: none; }
+    #map-svg .district-shape { stroke: #f7f2e5; stroke-width: 2.2; stroke-linejoin: round; }
+    #map-svg .district.state-safe .district-shape { fill: #c9d9c2; }
+    #map-svg .district.state-watch .district-shape { fill: #f2cf8c; }
+    #map-svg .district.state-flooded .district-shape { fill: #e79780; }
+    #map-svg .district-hatch { fill: url(#hatch-flood); opacity: 0; stroke: none; pointer-events: none; }
+    #map-svg .district.state-flooded .district-hatch { opacity: 0.7; }
+    #map-svg .selection-outline { fill: none; stroke: #142e36; stroke-width: 4; stroke-linejoin: round; pointer-events: none; }
+    #map-svg .route { fill: none; stroke: #6b5b45; stroke-opacity: 0.24; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 7; pointer-events: none; }
+    #map-svg .route.is-active { stroke: #b23c2e; stroke-opacity: 0.95; stroke-width: 3; stroke-dasharray: 9 7; }
+    #map-svg .district-name { font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 18px; font-weight: 700; fill: #17313a; paint-order: stroke; stroke: #f7f2e5; stroke-width: 5px; stroke-linejoin: round; }
+    #map-svg .district-state { font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: 600; fill: #3b4a4e; paint-order: stroke; stroke: #f7f2e5; stroke-width: 4px; stroke-linejoin: round; }
+    #map-svg .state-flooded .district-state { fill: #6a1c12; }
+    #map-svg .state-watch .district-state { fill: #5e4309; }
+    #map-svg .state-safe .district-state { fill: #315b4f; }
+    #map-svg .shelter-disc { fill: #d9a648; stroke: #17313a; stroke-width: 2; }
+    #map-svg .shelter.is-open .shelter-disc { fill: #efbf6f; }
+    #map-svg .shelter-plus { stroke: #17313a; stroke-width: 2.4; stroke-linecap: round; }
+    #map-svg .shelter-label { font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; font-weight: 600; fill: #17313a; paint-order: stroke; stroke: #f7f2e5; stroke-width: 4px; stroke-linejoin: round; }
+    #map-svg .district-label-layer, #map-svg .map-contours, #map-svg .map-decor, #map-svg .shelter { pointer-events: none; }
+    #map-svg .map-stamp { font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; letter-spacing: 0.08em; fill: #28505a; }
+    #map-svg .compass-ring { fill: none; stroke: #28505a; stroke-width: 1.4; opacity: 0.75; }
+    #map-svg .compass-needle { fill: #28505a; opacity: 0.85; }
+    #map-svg .compass-label { font-family: Georgia, "Times New Roman", serif; font-size: 11px; font-weight: 700; fill: #28505a; text-anchor: middle; }
+    #map-svg .wave { fill: none; stroke: #7fb0ba; stroke-linecap: round; }
+    #map-svg .wave--1 { stroke-width: 2.4; opacity: 0.6; }
+    #map-svg .wave--2 { stroke-width: 1.8; opacity: 0.45; }
+    #map-svg .wave--3 { stroke-width: 1.4; opacity: 0.32; }
+  </style>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#panel">跳到控制面板</a>
+  <div class="page">
+    <header class="page-header">
+      <div class="header-main">
+        <p class="eyebrow">YU'AN BAY · 24H STORM TIDE</p>
+        <h1>屿安湾 · 潮汐风险图</h1>
+        <p class="lede">把 24 小时风暴潮预报、七个片区标高与撤离路线放在一张离线地图上，按时查看谁会被淹、往哪里撤。</p>
+      </div>
+      <div class="header-side">
+        <span class="badge badge--synthetic">合成示例数据</span>
+        <p id="peak-summary" class="peak-summary">正在计算预报峰值…</p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="map-card" aria-labelledby="map-heading">
+        <div class="map-card-head">
+          <h2 id="map-heading">片区风险与撤离路线</h2>
+          <ul class="legend" aria-label="图例">
+            <li><span class="swatch swatch--safe"></span>安全</li>
+            <li><span class="swatch swatch--watch"></span>警戒</li>
+            <li><span class="swatch swatch--flooded"></span>淹没</li>
+            <li><span class="line-key"></span>撤离路线</li>
+            <li><span class="shelter-key">＋</span>避难点</li>
+          </ul>
+        </div>
+
+        <p class="map-swipe-hint">左右滑动查看完整地图</p>
+        <div class="map-scroll" tabindex="0" role="region" aria-label="片区地图，窄屏时可左右滚动">
+          <svg id="map-svg" class="map-svg" viewBox="0 0 1000 640" role="group" aria-labelledby="map-title map-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="map-title">屿安湾片区风险地图</title>
+            <desc id="map-desc">一张虚构的滨海城镇示意地图，包含七个片区、四个避难点与七条撤离路线；片区颜色随预报时刻变化。</desc>
+            <defs>
+              <linearGradient id="sea-gradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#c8e0e3"></stop>
+                <stop offset="1" stop-color="#a9ccd3"></stop>
+              </linearGradient>
+              <pattern id="hatch-flood" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+                <line x1="0" y1="0" x2="0" y2="9" stroke="#7a2418" stroke-width="2.2" stroke-opacity="0.4"></line>
+              </pattern>
+            </defs>
+
+            <g class="map-sea" aria-hidden="true">
+              <rect x="0" y="0" width="1000" height="640" fill="url(#sea-gradient)"></rect>
+              <g class="wave-band wave-band--1">
+                <path class="wave wave--1" d="M -80 548 C -20 536 20 560 80 548 C 140 536 180 560 240 548 C 300 536 340 560 400 548 C 460 536 500 560 560 548 C 620 536 660 560 720 548 C 780 536 820 560 880 548 C 940 536 980 560 1040 548 C 1080 540 1100 556 1120 550"></path>
+              </g>
+              <g class="wave-band wave-band--2">
+                <path class="wave wave--2" d="M -80 578 C -20 566 20 590 80 578 C 140 566 180 590 240 578 C 300 566 340 590 400 578 C 460 566 500 590 560 578 C 620 566 660 590 720 578 C 780 566 820 590 880 578 C 940 566 980 590 1040 578 C 1080 570 1100 586 1120 580"></path>
+              </g>
+              <g class="wave-band wave-band--3">
+                <path class="wave wave--3" d="M -80 610 C -20 600 20 620 80 610 C 140 600 180 620 240 610 C 300 600 340 620 400 610 C 460 600 500 620 560 610 C 620 600 660 620 720 610 C 780 600 820 620 880 610 C 940 600 980 620 1040 610 C 1080 604 1100 614 1120 610"></path>
+              </g>
+            </g>
+
+            <path class="map-land" d="M 70 310 C 70 195 125 120 230 85 C 330 45 450 70 545 40 C 650 10 775 35 850 100 C 925 165 965 245 955 325 C 945 415 900 480 810 525 C 730 565 625 530 545 522 C 450 515 385 545 300 535 C 190 525 100 470 80 385 Z" aria-hidden="true"></path>
+
+            <g id="districts" class="district-layer"></g>
+            <g id="routes" class="route-layer" aria-hidden="true"></g>
+            <g id="contours" class="map-contours" aria-hidden="true">
+              <path class="contour" d="M 150 190 C 175 160 220 148 260 160 C 230 172 195 185 150 190 Z"></path>
+              <path class="contour" d="M 135 214 C 172 178 228 166 280 184"></path>
+              <path class="contour" d="M 372 168 C 402 138 460 124 506 138"></path>
+              <path class="contour" d="M 352 196 C 386 166 450 150 520 166"></path>
+              <path class="contour" d="M 700 92 C 730 78 772 80 798 98"></path>
+              <path class="contour" d="M 718 114 C 744 102 774 104 792 120"></path>
+            </g>
+            <g id="district-labels" class="district-label-layer" aria-hidden="true"></g>
+            <g id="shelters" class="shelter-layer"></g>
+
+            <g class="map-decor" aria-hidden="true">
+              <g class="compass" transform="translate(66 585)">
+                <circle class="compass-ring" cx="0" cy="0" r="24"></circle>
+                <path class="compass-needle" d="M 0 -19 L 5 4 L 0 0 L -5 4 Z"></path>
+                <text class="compass-label" x="0" y="43">N</text>
+              </g>
+              <text class="map-stamp" x="964" y="618" text-anchor="end">合成示意 · 非真实地理</text>
+            </g>
+            <path id="selection-outline" class="selection-outline" d="" aria-hidden="true"></path>
+          </svg>
+        </div>
+        <p class="map-foot">判定口径：片区标高 ≤ 潮位为<strong>淹没</strong>；低于标高不足 0.30 m 为<strong>警戒</strong>（按 0.01 m 精度比较）。图中地点、潮位、人口与避难点均为本包的合成示例，不代表真实预警。</p>
+      </section>
+
+      <aside id="panel" class="panel" aria-label="预报控制与片区详情">
+        <section class="time-block" aria-labelledby="time-heading">
+          <div class="time-top">
+            <div>
+              <p class="panel-eyebrow" id="time-heading">预报时刻</p>
+              <p class="time-readout"><span id="hour-label">--:--</span><span class="time-water"><span id="water-label">—</span> m</span></p>
+            </div>
+            <span class="time-note">24 小时风暴潮</span>
+          </div>
+          <label class="sr-only" for="hour-slider">预报时刻（0 到 24 时，整点）</label>
+          <input id="hour-slider" class="hour-slider" type="range" min="0" max="24" step="1" value="0">
+          <div class="ticks" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+          <div class="controls">
+            <button id="play-btn" class="btn btn--primary" type="button">播放</button>
+            <button id="prev-btn" class="btn" type="button">上一小时</button>
+            <button id="next-btn" class="btn" type="button">下一小时</button>
+            <button id="peak-btn" class="btn" type="button">跳到峰值</button>
+            <button id="export-btn" class="btn" type="button">导出当前 SVG</button>
+          </div>
+        </section>
+
+        <section class="stats" aria-label="当前时刻汇总">
+          <div class="stat">
+            <span class="stat-label">淹没片区</span>
+            <strong><span id="stat-flooded">—</span><small id="stat-total"></small></strong>
+            <span id="stat-watch" class="stat-sub">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">受影响人口</span>
+            <strong id="stat-pop">—</strong>
+            <span id="stat-pop-sub" class="stat-sub">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">开放避难点</span>
+            <strong id="stat-shelters">—</strong>
+            <span id="stat-cap" class="stat-sub">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">容量余量</span>
+            <strong id="stat-remain">—</strong>
+            <span id="stat-routes" class="stat-sub">—</span>
+          </div>
+        </section>
+
+        <section class="gauge-block" aria-labelledby="gauge-heading">
+          <h3 id="gauge-heading">潮位与片区标高</h3>
+          <svg id="tide-gauge" viewBox="0 0 320 96" role="img" aria-label="潮位标尺"></svg>
+        </section>
+
+        <section class="detail" aria-labelledby="detail-heading">
+          <h3 id="detail-heading">片区详情</h3>
+          <div id="detail-content" class="detail-content">
+            <p class="detail-empty">点选地图上的片区（或按 Enter）查看标高、人口、避难点与路线。</p>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="page-footer">
+      <p><strong>数据：</strong>全部为原创合成示例，不含真实生产数据、个人信息或凭证。可公开用于模型训练、评测与改写，授权见包内 <code>LICENSE</code>、<code>LICENSE-ASSETS.md</code> 与 <code>NOTICE.md</code>。</p>
+      <p><strong>参考实现：</strong>零依赖静态页面，直接打开 <code>reference/index.html</code> 即可；数据由 <code>task/input/data</code> 经 <code>build-data.cjs</code> 写入 <code>data.js</code>。</p>
+    </footer>
+  </div>
+  <div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="data.js"></script>
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,585 @@
+{
+  "generatedBy": "qa/oracle.py（Python 标准库独立复算，不读取 reference/data.js 或 model.js）",
+  "rules": {
+    "flooded": "water_level_m >= elevation_m",
+    "watch": "water_level_m < elevation_m and (elevation_m - water_level_m) < advisory_margin_m",
+    "safe": "otherwise",
+    "precision": "compare at 0.01 m (centimetre) precision"
+  },
+  "inputs": {
+    "districts": 7,
+    "shelters": 4,
+    "routes": 7,
+    "forecastPoints": 25,
+    "populationTotal": true
+  },
+  "peak": {
+    "hour": "16:00",
+    "water_level_m": 3.22,
+    "flooded": 5
+  },
+  "hours": {
+    "00:00": {
+      "hour": "00:00",
+      "water_level_m": 0.9,
+      "flooded": 0,
+      "watch": 0,
+      "atRiskPopulation": 0,
+      "activeRoutes": 0,
+      "openShelters": 0,
+      "openShelterIds": [],
+      "openCapacity": 0,
+      "remainingCapacity": 0,
+      "floodedIds": [],
+      "watchIds": []
+    },
+    "01:00": {
+      "hour": "01:00",
+      "water_level_m": 0.95,
+      "flooded": 0,
+      "watch": 1,
+      "atRiskPopulation": 0,
+      "activeRoutes": 0,
+      "openShelters": 0,
+      "openShelterIds": [],
+      "openCapacity": 0,
+      "remainingCapacity": 0,
+      "floodedIds": [],
+      "watchIds": [
+        "chaoqiao"
+      ]
+    },
+    "02:00": {
+      "hour": "02:00",
+      "water_level_m": 1.02,
+      "flooded": 0,
+      "watch": 1,
+      "atRiskPopulation": 0,
+      "activeRoutes": 0,
+      "openShelters": 0,
+      "openShelterIds": [],
+      "openCapacity": 0,
+      "remainingCapacity": 0,
+      "floodedIds": [],
+      "watchIds": [
+        "chaoqiao"
+      ]
+    },
+    "03:00": {
+      "hour": "03:00",
+      "water_level_m": 1.1,
+      "flooded": 0,
+      "watch": 1,
+      "atRiskPopulation": 0,
+      "activeRoutes": 0,
+      "openShelters": 0,
+      "openShelterIds": [],
+      "openCapacity": 0,
+      "remainingCapacity": 0,
+      "floodedIds": [],
+      "watchIds": [
+        "chaoqiao"
+      ]
+    },
+    "04:00": {
+      "hour": "04:00",
+      "water_level_m": 1.18,
+      "flooded": 0,
+      "watch": 1,
+      "atRiskPopulation": 0,
+      "activeRoutes": 0,
+      "openShelters": 0,
+      "openShelterIds": [],
+      "openCapacity": 0,
+      "remainingCapacity": 0,
+      "floodedIds": [],
+      "watchIds": [
+        "chaoqiao"
+      ]
+    },
+    "05:00": {
+      "hour": "05:00",
+      "water_level_m": 1.28,
+      "flooded": 1,
+      "watch": 0,
+      "atRiskPopulation": 3100,
+      "activeRoutes": 1,
+      "openShelters": 1,
+      "openShelterIds": [
+        "S1"
+      ],
+      "openCapacity": 8000,
+      "remainingCapacity": 4900,
+      "floodedIds": [
+        "chaoqiao"
+      ],
+      "watchIds": []
+    },
+    "06:00": {
+      "hour": "06:00",
+      "water_level_m": 1.42,
+      "flooded": 1,
+      "watch": 1,
+      "atRiskPopulation": 3100,
+      "activeRoutes": 1,
+      "openShelters": 1,
+      "openShelterIds": [
+        "S1"
+      ],
+      "openCapacity": 8000,
+      "remainingCapacity": 4900,
+      "floodedIds": [
+        "chaoqiao"
+      ],
+      "watchIds": [
+        "yancang"
+      ]
+    },
+    "07:00": {
+      "hour": "07:00",
+      "water_level_m": 1.6,
+      "flooded": 2,
+      "watch": 0,
+      "atRiskPopulation": 7300,
+      "activeRoutes": 2,
+      "openShelters": 1,
+      "openShelterIds": [
+        "S1"
+      ],
+      "openCapacity": 8000,
+      "remainingCapacity": 700,
+      "floodedIds": [
+        "chaoqiao",
+        "yancang"
+      ],
+      "watchIds": []
+    },
+    "08:00": {
+      "hour": "08:00",
+      "water_level_m": 1.82,
+      "flooded": 2,
+      "watch": 1,
+      "atRiskPopulation": 7300,
+      "activeRoutes": 2,
+      "openShelters": 1,
+      "openShelterIds": [
+        "S1"
+      ],
+      "openCapacity": 8000,
+      "remainingCapacity": 700,
+      "floodedIds": [
+        "chaoqiao",
+        "yancang"
+      ],
+      "watchIds": [
+        "yushi"
+      ]
+    },
+    "09:00": {
+      "hour": "09:00",
+      "water_level_m": 2.05,
+      "flooded": 3,
+      "watch": 0,
+      "atRiskPopulation": 9900,
+      "activeRoutes": 3,
+      "openShelters": 2,
+      "openShelterIds": [
+        "S1",
+        "S2"
+      ],
+      "openCapacity": 11000,
+      "remainingCapacity": 1100,
+      "floodedIds": [
+        "chaoqiao",
+        "yancang",
+        "yushi"
+      ],
+      "watchIds": []
+    },
+    "10:00": {
+      "hour": "10:00",
+      "water_level_m": 2.3,
+      "flooded": 3,
+      "watch": 0,
+      "atRiskPopulation": 9900,
+      "activeRoutes": 3,
+      "openShelters": 2,
+      "openShelterIds": [
+        "S1",
+        "S2"
+      ],
+      "openCapacity": 11000,
+      "remainingCapacity": 1100,
+      "floodedIds": [
+        "chaoqiao",
+        "yancang",
+        "yushi"
+      ],
+      "watchIds": []
+    },
+    "11:00": {
+      "hour": "11:00",
+      "water_level_m": 2.55,
+      "flooded": 3,
+      "watch": 1,
+      "atRiskPopulation": 9900,
+      "activeRoutes": 3,
+      "openShelters": 2,
+      "openShelterIds": [
+        "S1",
+        "S2"
+      ],
+      "openCapacity": 11000,
+      "remainingCapacity": 1100,
+      "floodedIds": [
+        "chaoqiao",
+        "yancang",
+        "yushi"
+      ],
+      "watchIds": [
+        "dengta"
+      ]
+    },
+    "12:00": {
+      "hour": "12:00",
+      "water_level_m": 2.78,
+      "flooded": 4,
+      "watch": 1,
+      "atRiskPopulation": 11700,
+      "activeRoutes": 4,
+      "openShelters": 3,
+      "openShelterIds": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "openCapacity": 17000,
+      "remainingCapacity": 5300,
+      "floodedIds": [
+        "chaoqiao",
+        "yancang",
+        "dengta",
+        "yushi"
+      ],
+      "watchIds": [
+        "jiaoshi"
+      ]
+    },
+    "13:00": {
+      "hour": "13:00",
+      "water_level_m": 2.96,
+      "flooded": 5,
+      "watch": 0,
+      "atRiskPopulation": 13100,
+      "activeRoutes": 5,
+      "openShelters": 4,
+      "openShelterIds": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "openCapacity": 19500,
+      "remainingCapacity": 6400,
+      "floodedIds": [
+        "chaoqiao",
+        "yancang",
+        "dengta",
+        "yushi",
+        "jiaoshi"
+      ],
+      "watchIds": []
+    },
+    "14:00": {
+      "hour": "14:00",
+      "water_level_m": 3.1,
+      "flooded": 5,
+      "watch": 0,
+      "atRiskPopulation": 13100,
+      "activeRoutes": 5,
+      "openShelters": 4,
+      "openShelterIds": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "openCapacity": 19500,
+      "remainingCapacity": 6400,
+      "floodedIds": [
+        "chaoqiao",
+        "yancang",
+        "dengta",
+        "yushi",
+        "jiaoshi"
+      ],
+      "watchIds": []
+    },
+    "15:00": {
+      "hour": "15:00",
+      "water_level_m": 3.18,
+      "flooded": 5,
+      "watch": 1,
+      "atRiskPopulation": 13100,
+      "activeRoutes": 5,
+      "openShelters": 4,
+      "openShelterIds": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "openCapacity": 19500,
+      "remainingCapacity": 6400,
+      "floodedIds": [
+        "chaoqiao",
+        "yancang",
+        "dengta",
+        "yushi",
+        "jiaoshi"
+      ],
+      "watchIds": [
+        "banshan"
+      ]
+    },
+    "16:00": {
+      "hour": "16:00",
+      "water_level_m": 3.22,
+      "flooded": 5,
+      "watch": 1,
+      "atRiskPopulation": 13100,
+      "activeRoutes": 5,
+      "openShelters": 4,
+      "openShelterIds": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "openCapacity": 19500,
+      "remainingCapacity": 6400,
+      "floodedIds": [
+        "chaoqiao",
+        "yancang",
+        "dengta",
+        "yushi",
+        "jiaoshi"
+      ],
+      "watchIds": [
+        "banshan"
+      ]
+    },
+    "17:00": {
+      "hour": "17:00",
+      "water_level_m": 3.2,
+      "flooded": 5,
+      "watch": 1,
+      "atRiskPopulation": 13100,
+      "activeRoutes": 5,
+      "openShelters": 4,
+      "openShelterIds": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "openCapacity": 19500,
+      "remainingCapacity": 6400,
+      "floodedIds": [
+        "chaoqiao",
+        "yancang",
+        "dengta",
+        "yushi",
+        "jiaoshi"
+      ],
+      "watchIds": [
+        "banshan"
+      ]
+    },
+    "18:00": {
+      "hour": "18:00",
+      "water_level_m": 3.12,
+      "flooded": 5,
+      "watch": 1,
+      "atRiskPopulation": 13100,
+      "activeRoutes": 5,
+      "openShelters": 4,
+      "openShelterIds": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "openCapacity": 19500,
+      "remainingCapacity": 6400,
+      "floodedIds": [
+        "chaoqiao",
+        "yancang",
+        "dengta",
+        "yushi",
+        "jiaoshi"
+      ],
+      "watchIds": [
+        "banshan"
+      ]
+    },
+    "19:00": {
+      "hour": "19:00",
+      "water_level_m": 2.98,
+      "flooded": 5,
+      "watch": 0,
+      "atRiskPopulation": 13100,
+      "activeRoutes": 5,
+      "openShelters": 4,
+      "openShelterIds": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "openCapacity": 19500,
+      "remainingCapacity": 6400,
+      "floodedIds": [
+        "chaoqiao",
+        "yancang",
+        "dengta",
+        "yushi",
+        "jiaoshi"
+      ],
+      "watchIds": []
+    },
+    "20:00": {
+      "hour": "20:00",
+      "water_level_m": 2.8,
+      "flooded": 4,
+      "watch": 1,
+      "atRiskPopulation": 11700,
+      "activeRoutes": 4,
+      "openShelters": 3,
+      "openShelterIds": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "openCapacity": 17000,
+      "remainingCapacity": 5300,
+      "floodedIds": [
+        "chaoqiao",
+        "yancang",
+        "dengta",
+        "yushi"
+      ],
+      "watchIds": [
+        "jiaoshi"
+      ]
+    },
+    "21:00": {
+      "hour": "21:00",
+      "water_level_m": 2.58,
+      "flooded": 3,
+      "watch": 1,
+      "atRiskPopulation": 9900,
+      "activeRoutes": 3,
+      "openShelters": 2,
+      "openShelterIds": [
+        "S1",
+        "S2"
+      ],
+      "openCapacity": 11000,
+      "remainingCapacity": 1100,
+      "floodedIds": [
+        "chaoqiao",
+        "yancang",
+        "yushi"
+      ],
+      "watchIds": [
+        "dengta"
+      ]
+    },
+    "22:00": {
+      "hour": "22:00",
+      "water_level_m": 2.35,
+      "flooded": 3,
+      "watch": 1,
+      "atRiskPopulation": 9900,
+      "activeRoutes": 3,
+      "openShelters": 2,
+      "openShelterIds": [
+        "S1",
+        "S2"
+      ],
+      "openCapacity": 11000,
+      "remainingCapacity": 1100,
+      "floodedIds": [
+        "chaoqiao",
+        "yancang",
+        "yushi"
+      ],
+      "watchIds": [
+        "dengta"
+      ]
+    },
+    "23:00": {
+      "hour": "23:00",
+      "water_level_m": 2.1,
+      "flooded": 3,
+      "watch": 0,
+      "atRiskPopulation": 9900,
+      "activeRoutes": 3,
+      "openShelters": 2,
+      "openShelterIds": [
+        "S1",
+        "S2"
+      ],
+      "openCapacity": 11000,
+      "remainingCapacity": 1100,
+      "floodedIds": [
+        "chaoqiao",
+        "yancang",
+        "yushi"
+      ],
+      "watchIds": []
+    },
+    "24:00": {
+      "hour": "24:00",
+      "water_level_m": 1.86,
+      "flooded": 2,
+      "watch": 1,
+      "atRiskPopulation": 7300,
+      "activeRoutes": 2,
+      "openShelters": 1,
+      "openShelterIds": [
+        "S1"
+      ],
+      "openCapacity": 8000,
+      "remainingCapacity": 700,
+      "floodedIds": [
+        "chaoqiao",
+        "yancang"
+      ],
+      "watchIds": [
+        "yushi"
+      ]
+    }
+  },
+  "mutationCheck": {
+    "change": "tide-forecast.csv 的 00:00 潮位由 0.90 m 改为 1.70 m，其余不变",
+    "expected": {
+      "flooded": 2,
+      "watch": 0,
+      "atRiskPopulation": 7300,
+      "activeRoutes": 2,
+      "openShelters": 1,
+      "openShelterIds": [
+        "S1"
+      ],
+      "openCapacity": 8000,
+      "remainingCapacity": 700
+    }
+  },
+  "notes": [
+    "所有比较按 0.01 m 取整，与题面规则一致。",
+    "开放避难点按启用路线的终点去重，容量只计一次。",
+    "本文件只用于验收与参考，不应出现在交付页面的硬编码里。"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "routes": [
+    {
+      "id": "r-chaoqiao",
+      "from": "chaoqiao",
+      "to": "S1",
+      "path": "M 238 326 C 248 274 270 220 291 172",
+      "length_km": 0.9,
+      "walk_minutes": 15
+    },
+    {
+      "id": "r-yancang",
+      "from": "yancang",
+      "to": "S1",
+      "path": "M 220 442 C 186 360 230 262 286 172",
+      "length_km": 1.4,
+      "walk_minutes": 24
+    },
+    {
+      "id": "r-yushi",
+      "from": "yushi",
+      "to": "S2",
+      "path": "M 478 402 C 526 332 588 242 674 160",
+      "length_km": 1.6,
+      "walk_minutes": 27
+    },
+    {
+      "id": "r-dengta",
+      "from": "dengta",
+      "to": "S3",
+      "path": "M 498 200 C 600 154 720 142 834 168",
+      "length_km": 1.5,
+      "walk_minutes": 26
+    },
+    {
+      "id": "r-jiaoshi",
+      "from": "jiaoshi",
+      "to": "S4",
+      "path": "M 766 394 C 806 354 848 306 870 262",
+      "length_km": 0.8,
+      "walk_minutes": 14
+    },
+    {
+      "id": "r-banshan",
+      "from": "banshan",
+      "to": "S1",
+      "path": "M 220 192 C 242 184 270 174 291 166",
+      "length_km": 0.3,
+      "walk_minutes": 6
+    },
+    {
+      "id": "r-changdi",
+      "from": "changdi",
+      "to": "S3",
+      "path": "M 758 122 C 784 136 810 150 830 162",
+      "length_km": 0.4,
+      "walk_minutes": 7
+    }
+  ]
+}

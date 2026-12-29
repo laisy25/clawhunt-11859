@@ -1,0 +1,299 @@
+{
+  "task": "yuan-bay-tide-map",
+  "package": "屿安湾 · 潮汐风险图",
+  "browser": "webkit",
+  "generated_at": "2026-12-28T17:39:05.636048+00:00",
+  "viewport": "1440x900 unless stated",
+  "checks": [
+    {
+      "id": "A1",
+      "section": "A. 交付与启动",
+      "name": "页面以中文呈现、标题与地图为屿安湾潮汐风险图",
+      "pass": true,
+      "detail": "lang=zh-CN; title=屿安湾 · 潮汐风险图; h1=屿安湾 · 潮汐风险图"
+    },
+    {
+      "id": "A2",
+      "section": "A. 交付与启动",
+      "name": "地图由数据渲染出 7 个片区、7 条路线、4 个避难点，时间轴 0–24 整点",
+      "pass": true,
+      "detail": "片区 7、标签 7、路线 7、避难点 4、滑块 max=24 step=1；viewBox=0 0 1000 640"
+    },
+    {
+      "id": "A3",
+      "section": "A. 交付与启动",
+      "name": "初始停在 00:00、0.90 m，不自动播放，汇总为 0 受淹",
+      "pass": true,
+      "detail": "初始 00:00 / 0.90 m / 淹没 0 / 路线 0；峰值文案：预报峰值 16:00 · 潮位 3.22 m · 最多 5 个片区受淹"
+    },
+    {
+      "id": "B1",
+      "section": "B. 功能与交互",
+      "name": "上一小时、下一小时、滑块与跳到峰值可用，峰值按钮回到 16:00",
+      "pass": true,
+      "detail": "下一小时→01:00，上一小时→00:00，跳到峰值→16:00"
+    },
+    {
+      "id": "B2",
+      "section": "B. 功能与交互",
+      "name": "00:00 潮桥里安全、01:00 转警戒（0.30 m 边界不误判）",
+      "pass": true,
+      "detail": "00:00=state-safe，01:00=state-watch"
+    },
+    {
+      "id": "B3",
+      "section": "B. 功能与交互",
+      "name": "14:00 半山巷安全、15:00 转警戒（等于 0.30 m 时仍为安全）",
+      "pass": true,
+      "detail": "14:00=state-safe，15:00=state-watch"
+    },
+    {
+      "id": "B4",
+      "section": "B. 功能与交互",
+      "name": "08:00 汇总与临界状态（2 受淹 / 1 警戒 / 7,300 人）",
+      "pass": true,
+      "detail": "08:00 · 1.82 m · 淹没 2 · 警戒 1 个 · 人口 7,300 · 避难点 1 · 容量 容量 8,000 · 余量 700 · 路线 2"
+    },
+    {
+      "id": "B5",
+      "section": "B. 功能与交互",
+      "name": "08:00 淹没/警戒片区名单与启用路线、开放避难点一致",
+      "pass": true,
+      "detail": "状态 {'banshan': 'state-safe', 'chaoqiao': 'state-flooded', 'yancang': 'state-flooded', 'dengta': 'state-safe', 'yushi': 'state-watch', 'changdi': 'state-safe', 'jiaoshi': 'state-safe'}；标签 {'banshan': '安全', 'chaoqiao': '淹没', 'yancang': '淹没', 'dengta': '安全', 'yushi': '警戒', 'changdi': '安全', 'jiaoshi': '安全'}；启用路线 2 条"
+    },
+    {
+      "id": "B6",
+      "section": "B. 功能与交互",
+      "name": "16:00 峰值汇总（5 受淹 / 13,100 人 / 4 避难点 / 5 路线）",
+      "pass": true,
+      "detail": "16:00 · 3.22 m · 淹没 5 · 警戒 1 个 · 人口 13,100 · 避难点 4 · 容量 容量 19,500 · 余量 6,400 · 路线 5"
+    },
+    {
+      "id": "B7",
+      "section": "B. 功能与交互",
+      "name": "16:00 半山巷警戒、长堤新区安全，五条受淹片区路线启用",
+      "pass": true,
+      "detail": "状态 {'banshan': 'state-watch', 'chaoqiao': 'state-flooded', 'yancang': 'state-flooded', 'dengta': 'state-flooded', 'yushi': 'state-flooded', 'changdi': 'state-safe', 'jiaoshi': 'state-flooded'}；启用路线 5，开放避难点 4"
+    },
+    {
+      "id": "B8",
+      "section": "B. 功能与交互",
+      "name": "20:00 退潮后仍有 4 个片区受淹",
+      "pass": true,
+      "detail": "20:00 · 2.80 m · 淹没 4 · 警戒 1 个 · 人口 11,700 · 避难点 3 · 容量 容量 17,000 · 余量 5,300 · 路线 4"
+    },
+    {
+      "id": "B9",
+      "section": "B. 功能与交互",
+      "name": "24:00 为 2 个受淹 / 1 个警戒 / 7,300 人",
+      "pass": true,
+      "detail": "24:00 · 1.86 m · 淹没 2 · 警戒 1 个 · 人口 7,300 · 避难点 1 · 容量 容量 8,000 · 余量 700 · 路线 2"
+    },
+    {
+      "id": "B10",
+      "section": "B. 功能与交互",
+      "name": "点击片区打开详情，标高、人口、潮位差、避难点、路线与启用状态齐全",
+      "pass": true,
+      "detail": "潮桥里 |  | 淹没 | 片区标高 | 1.20 m | 常住人口 | 3,100 | 潮位关系 | 潮位高出 0.66 m | 对应避难点 | 屿安中学体育馆 · 8,000 人 | 撤离路线 | 0.9 km · 步行约 15 分钟 | 路线状态 | 已启用 |  | 临湾低洼老街，1.2 m 标高，是最早受淹的片区。"
+    },
+    {
+      "id": "B11",
+      "section": "B. 功能与交互",
+      "name": "Esc 清除选择，详情回到提示且 aria-pressed 复原",
+      "pass": true,
+      "detail": "aria-pressed=false; 详情=点选地图上的片区（或按 Enter）查看标高、人口、避难点与路线。"
+    },
+    {
+      "id": "B12",
+      "section": "B. 功能与交互",
+      "name": "手动切换时刻后 live region 播报当前时点、潮位、受淹、人口、避难点与余量",
+      "pass": true,
+      "detail": "16:00，潮位 3.22 米，淹没 5 个片区，受影响人口 13,100 人，开放避难点 4 个，容量余量 6,400 人。"
+    },
+    {
+      "id": "B13",
+      "section": "B. 功能与交互",
+      "name": "播放到 24:00 自动停止并显示“重播”；重播从 00:00 开始；暂停后时间保持",
+      "pass": true,
+      "detail": "终点 24:00/按钮“重播”；重播后 01:00；暂停于 01:00，1.2s 后 01:00"
+    },
+    {
+      "id": "B14",
+      "section": "B. 功能与交互",
+      "name": "时间滑块支持键盘 End/Home/方向键并更新画面",
+      "pass": true,
+      "detail": "End→24:00，Home→00:00，ArrowRight→01:00"
+    },
+    {
+      "id": "B15",
+      "section": "B. 功能与交互",
+      "name": "聚焦片区后 Enter/Space 切换选择，Esc 清除",
+      "pass": true,
+      "detail": "Enter→true，Space→false，Esc→false"
+    },
+    {
+      "id": "B16",
+      "section": "B. 功能与交互",
+      "name": "自动播放期间 live region 不逐小时播报，暂停后播报当前状态",
+      "pass": true,
+      "detail": "播放中 hour=11:00，live=“10:00，潮位 2.30 米，淹没 3 个片区，受影响人口 9,900 人，开…”；暂停后 live=“11:00，潮位 2.55 米，淹没 3 个片区，受影响人口 9,900 人，开…”"
+    },
+    {
+      "id": "C1",
+      "section": "C. 视觉与布局",
+      "name": "三档状态填充色、洪水斜纹、图例、启用路线与避难点均可见",
+      "pass": true,
+      "detail": "fills=['rgb(231, 151, 128)', 'rgb(242, 207, 140)', 'rgb(201, 217, 194)'], hatch=0.7, legend=5, activeRoutes=5, shelters=4"
+    },
+    {
+      "id": "C2",
+      "section": "C. 视觉与布局",
+      "name": "七个片区标签互不重叠且都落在地图内",
+      "pass": true,
+      "detail": "标签 7 个，重叠 []，越界 []"
+    },
+    {
+      "id": "C5",
+      "section": "C. 视觉与布局",
+      "name": "主要文字与背景对比度均不低于 4.5:1（含三档片区状态）",
+      "pass": true,
+      "detail": "最低 片区状态文字/chaoqiao 5.11；正文/纸面=11.7，辅助文字/纸面=6.81，面板正文=12.11，面板辅助=7.4，面板卡片辅助=6.2，金色强调=7.6，主按钮=7.27，片区状态文字/chaoqiao=5.11，片区状态文字/banshan=6.17，片区状态文字/changdi=5.18"
+    },
+    {
+      "id": "C7",
+      "section": "C. 视觉与布局",
+      "name": "操作按钮高度不小于 40px，滑块可点击区域不小于 24px",
+      "pass": true,
+      "detail": "play-btn=40×56；prev-btn=40×82；next-btn=40×82；peak-btn=40×82；export-btn=40×109；hour-slider=26×384"
+    },
+    {
+      "id": "C6",
+      "section": "C. 视觉与布局",
+      "name": "1440px 下片区名渲染高度不小于 11px（地图缩放后可读）",
+      "pass": true,
+      "detail": "name bbox 高 18.00px，同字体 18px，地图宽 690.5px"
+    },
+    {
+      "id": "C4",
+      "section": "C. 视觉与布局",
+      "name": "390px 下地图在自身容器内横向滚动，页面本身不横向溢出",
+      "pass": true,
+      "detail": "map scrollWidth=760 clientWidth=336; 文档宽 390 / 视口 390"
+    },
+    {
+      "id": "C3",
+      "section": "C. 视觉与布局",
+      "name": "1440/1024/768/390/360 五个视口均无整页横向溢出",
+      "pass": true,
+      "detail": "1440: doc=1440/inner=1440, map={'scrollWidth': 690, 'clientWidth': 690}, name≈18.0px; 1024: doc=1024/inner=1024, map={'scrollWidth': 567, 'clientWidth': 567}, name≈15.0px; 768: doc=768/inner=768, map={'scrollWidth': 682, 'clientWidth': 682}, name≈18.0px; 390: doc=390/inner=390, map={'scrollWidth': 760, 'clientWidth': 336}, name≈20.0px; 360: doc=360/inner=360, map={'scrollWidth': 760, 'clientWidth': 306}, name≈20.0px"
+    },
+    {
+      "id": "D1",
+      "section": "D. 导出",
+      "name": "导出的 SVG 文件名带时刻、可解析、含当前时刻题注、7 个片区、5 个受淹片区与 5 条启用路线",
+      "pass": true,
+      "detail": "文件名=yuan-bay-tide-16h.svg; viewBox=0 0 1000 696; 片区路径=7; 受淹=5; 启用路线=5; 题注含 16:00/3.22/13,100=(True, True, True)"
+    },
+    {
+      "id": "D2",
+      "section": "D. 导出",
+      "name": "导出 SVG 无脚本、无图片、无外部引用，也不残留选中态与选择描边",
+      "pass": true,
+      "detail": "script=0, image=0, external=[], is-selected=0, selection-outline=0"
+    },
+    {
+      "id": "E1",
+      "section": "E. 无障碍与减动态",
+      "name": "标题、SVG title/desc、片区 button 语义、滑块 label、按钮名称、live region 与滚动区域语义齐全",
+      "pass": true,
+      "detail": "districtButtons=7, sliderLabels=1, buttons=['播放', '上一小时', '下一小时', '跳到峰值', '导出当前 SVG'], live=status/polite"
+    },
+    {
+      "id": "E3",
+      "section": "E. 无障碍与减动态",
+      "name": "Tab 可依次到达片区、滑块、播放、峰值与导出等主要控件，未陷入键盘陷阱",
+      "pass": true,
+      "detail": "30 次 Tab 命中集合=['#export-btn', '#hour-slider', '#next-btn', '#peak-btn', '#play-btn', '#prev-btn', 'body', 'district:banshan', 'district:changdi', 'district:chaoqiao', 'district:dengta', 'district:jiaoshi', 'district:yancang', 'district:yushi', 'div.map-scroll']"
+    },
+    {
+      "id": "E4",
+      "section": "E. 无障碍与减动态",
+      "name": "状态不只靠颜色：标签含“安全/警戒/淹没”文字，受淹片区有斜纹，aria-label 含状态",
+      "pass": true,
+      "detail": "标签状态=['安全', '淹没', '警戒']，斜纹 opacity=0.7，aria 示例=半山巷，标高 3.40 米，人口 2,200，状态警戒，距淹没还差 0.18 m"
+    },
+    {
+      "id": "A4",
+      "section": "A. 交付与启动",
+      "name": "全程无 http(s) 请求、无失败请求、无控制台错误与页面异常",
+      "pass": true,
+      "detail": "请求总数 10（http=0），失败 0，console error=0，pageerror=0"
+    },
+    {
+      "id": "E2",
+      "section": "E. 无障碍与减动态",
+      "name": "prefers-reduced-motion 下海浪与路线动画停止、过渡为 0，不自动播放，手动与播放仍可用",
+      "pass": true,
+      "detail": "animation-name: wave=none, route=none, transition=0s; 初始 00:00，手动 17:00，播放后 18:00"
+    }
+  ],
+  "sections": {
+    "A. 交付与启动": {
+      "total": 4,
+      "pass": 4,
+      "fail": 0
+    },
+    "B. 功能与交互": {
+      "total": 16,
+      "pass": 16,
+      "fail": 0
+    },
+    "C. 视觉与布局": {
+      "total": 7,
+      "pass": 7,
+      "fail": 0
+    },
+    "D. 导出": {
+      "total": 2,
+      "pass": 2,
+      "fail": 0
+    },
+    "E. 无障碍与减动态": {
+      "total": 4,
+      "pass": 4,
+      "fail": 0
+    }
+  },
+  "totals": {
+    "total": 33,
+    "pass": 33,
+    "fail": 0
+  },
+  "screenshots": {
+    "01-initial-1440": {
+      "path": "qa\\artifacts\\webkit-01-initial-1440.png",
+      "exists": true,
+      "bytes": 254514
+    },
+    "02-peak-1440": {
+      "path": "qa\\artifacts\\webkit-02-peak-1440.png",
+      "exists": true,
+      "bytes": 270389
+    },
+    "03-peak-768": {
+      "path": "qa\\artifacts\\webkit-03-peak-768.png",
+      "exists": true,
+      "bytes": 244742
+    },
+    "04-peak-390": {
+      "path": "qa\\artifacts\\webkit-04-peak-390.png",
+      "exists": true,
+      "bytes": 185953
+    }
+  },
+  "notes": [
+    "页面以 file:// 打开；交互全程收集请求，确认没有 http(s) 请求。",
+    "视觉项（C1/C2/C5/C6/C7）是自动可测的布局与对比度检查，审美判断留人工复核。",
+    "减少动态在独立浏览器上下文中以 reduced_motion=reduce 模拟。"
+  ]
+}
