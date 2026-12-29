@@ -659,18 +659,22 @@ def run(browser_name: str, headless: bool = True) -> dict:
         # 截图（Chromium 存到 evidence/screenshots；其他引擎存 artifacts）
         shot_dir = SCREENSHOT_DIR if browser_name == "chromium" else ARTIFACT_DIR
         shot_dir.mkdir(parents=True, exist_ok=True)
+        # 等 0.4 s 的颜色过渡彻底结束再截峰值图，避免截到半过渡状态。
+        page.wait_for_timeout(650)
         page.screenshot(path=str(shot_dir / f"{browser_name}-02-peak-1440.png"), full_page=True)
         set_hour(page, 0)
         page.keyboard.press("Escape")
+        # 从 16:00 切回 00:00 后同样等过渡结束；否则标签已是“安全”而填充/斜纹仍是旧状态。
+        page.wait_for_timeout(650)
         page.screenshot(path=str(shot_dir / f"{browser_name}-01-initial-1440.png"), full_page=True)
         set_hour(page, 16)
         page.locator('g.district[data-district="chaoqiao"]').click()
-        page.wait_for_timeout(150)
+        page.wait_for_timeout(650)
         page.set_viewport_size({"width": 768, "height": 1024})
-        page.wait_for_timeout(200)
+        page.wait_for_timeout(250)
         page.screenshot(path=str(shot_dir / f"{browser_name}-03-peak-768.png"), full_page=True)
         page.set_viewport_size({"width": 390, "height": 844})
-        page.wait_for_timeout(200)
+        page.wait_for_timeout(250)
         page.screenshot(path=str(shot_dir / f"{browser_name}-04-peak-390.png"), full_page=True)
         check_viewports(checks, page)
 

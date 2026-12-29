@@ -2,7 +2,7 @@
   "task": "yuan-bay-tide-map",
   "package": "屿安湾 · 潮汐风险图",
   "browser": "webkit",
-  "generated_at": "2026-12-28T17:39:05.636048+00:00",
+  "generated_at": "2026-12-29T06:43:22.430481+00:00",
   "viewport": "1440x900 unless stated",
   "checks": [
     {
@@ -273,22 +273,22 @@
     "01-initial-1440": {
       "path": "qa\\artifacts\\webkit-01-initial-1440.png",
       "exists": true,
-      "bytes": 254514
+      "bytes": 213093
     },
     "02-peak-1440": {
       "path": "qa\\artifacts\\webkit-02-peak-1440.png",
       "exists": true,
-      "bytes": 270389
+      "bytes": 270476
     },
     "03-peak-768": {
       "path": "qa\\artifacts\\webkit-03-peak-768.png",
       "exists": true,
-      "bytes": 244742
+      "bytes": 244893
     },
     "04-peak-390": {
       "path": "qa\\artifacts\\webkit-04-peak-390.png",
       "exists": true,
-      "bytes": 185953
+      "bytes": 185951
     }
   },
   "notes": [

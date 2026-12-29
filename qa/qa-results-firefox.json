@@ -2,7 +2,7 @@
   "task": "yuan-bay-tide-map",
   "package": "屿安湾 · 潮汐风险图",
   "browser": "firefox",
-  "generated_at": "2026-12-28T17:38:41.762920+00:00",
+  "generated_at": "2026-12-29T06:42:54.876409+00:00",
   "viewport": "1440x900 unless stated",
   "checks": [
     {
@@ -143,7 +143,7 @@
       "section": "C. 视觉与布局",
       "name": "三档状态填充色、洪水斜纹、图例、启用路线与避难点均可见",
       "pass": true,
-      "detail": "fills=['rgb(231, 151, 128)', 'rgb(240, 207, 142)', 'rgb(201, 217, 194)'], hatch=0.7, legend=5, activeRoutes=5, shelters=4"
+      "detail": "fills=['rgb(231, 151, 128)', 'rgb(241, 207, 141)', 'rgb(201, 217, 194)'], hatch=0.7, legend=5, activeRoutes=5, shelters=4"
     },
     {
       "id": "C2",
@@ -157,7 +157,7 @@
       "section": "C. 视觉与布局",
       "name": "主要文字与背景对比度均不低于 4.5:1（含三档片区状态）",
       "pass": true,
-      "detail": "最低 片区状态文字/chaoqiao 5.11；正文/纸面=11.7，辅助文字/纸面=6.81，面板正文=12.11，面板辅助=7.4，面板卡片辅助=6.2，金色强调=7.6，主按钮=7.27，片区状态文字/chaoqiao=5.11，片区状态文字/banshan=6.16，片区状态文字/changdi=5.18"
+      "detail": "最低 片区状态文字/chaoqiao 5.11；正文/纸面=11.7，辅助文字/纸面=6.81，面板正文=12.11，面板辅助=7.4，面板卡片辅助=6.2，金色强调=7.6，主按钮=7.27，片区状态文字/chaoqiao=5.11，片区状态文字/banshan=6.15，片区状态文字/changdi=5.18"
     },
     {
       "id": "C7",
@@ -273,22 +273,22 @@
     "01-initial-1440": {
       "path": "qa\\artifacts\\firefox-01-initial-1440.png",
       "exists": true,
-      "bytes": 291803
+      "bytes": 249079
     },
     "02-peak-1440": {
       "path": "qa\\artifacts\\firefox-02-peak-1440.png",
       "exists": true,
-      "bytes": 320377
+      "bytes": 308536
     },
     "03-peak-768": {
       "path": "qa\\artifacts\\firefox-03-peak-768.png",
       "exists": true,
-      "bytes": 279244
+      "bytes": 279278
     },
     "04-peak-390": {
       "path": "qa\\artifacts\\firefox-04-peak-390.png",
       "exists": true,
-      "bytes": 200916
+      "bytes": 200937
     }
   },
   "notes": [
